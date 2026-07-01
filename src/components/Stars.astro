@@ -1,0 +1,36 @@
+---
+/**
+ * Stars.astro — Affiche une note sous forme d'étoiles + libellé optionnel.
+ */
+import Icon from './Icon.astro';
+interface Props {
+  rating: number;      // note /5
+  count?: number;      // nombre d'avis (affiché si fourni)
+  size?: number;
+  showValue?: boolean;
+}
+const { rating, count, size = 16, showValue = false } = Astro.props;
+const full = Math.floor(rating);
+const hasHalf = rating - full >= 0.5;
+---
+<span class="stars" role="img" aria-label={`Note ${rating} sur 5`}>
+  <span class="stars-icons" aria-hidden="true">
+    {Array.from({ length: 5 }).map((_, i) => (
+      <Icon
+        name={i < full ? 'star' : i === full && hasHalf ? 'star_half' : 'star'}
+        size={size}
+        class={i < full || (i === full && hasHalf) ? 'star-on' : 'star-off'}
+      />
+    ))}
+  </span>
+  {showValue && <span class="stars-value">{rating.toFixed(1)}</span>}
+  {count !== undefined && <span class="stars-count">({count} avis)</span>}
+</span>
+
+<style>
+  .stars { display: inline-flex; align-items: center; gap: 6px; }
+  .stars-icons { display: inline-flex; color: var(--color-gold); }
+  .star-off { color: var(--color-line); }
+  .stars-value { font-weight: 600; font-size: 13px; }
+  .stars-count { font-size: 12px; color: var(--color-cocoa); }
+</style>

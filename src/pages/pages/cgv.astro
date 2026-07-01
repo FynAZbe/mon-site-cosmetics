@@ -1,0 +1,25 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { BRAND } from '../../config/brand';
+---
+<LegalPage title="Conditions générales de vente" description="CGV du site." updated="1er juillet 2026">
+  <p><em>⚠️ Modèle à faire valider par un professionnel du droit avant mise en ligne.</em></p>
+
+  <h2>Article 1 — Objet</h2>
+  <p>Les présentes conditions régissent les ventes conclues sur le site {BRAND.name} entre {BRAND.name} et ses clients.</p>
+
+  <h2>Article 2 — Prix</h2>
+  <p>Les prix sont indiqués en euros toutes taxes comprises (TTC). {BRAND.name} se réserve le droit de modifier ses prix à tout moment, les produits étant facturés au tarif en vigueur au moment de la commande.</p>
+
+  <h2>Article 3 — Commande & paiement</h2>
+  <p>Le paiement s'effectue en ligne de façon sécurisée par carte bancaire, Apple Pay, PayPal ou en 4× sans frais. La commande est validée après confirmation du paiement.</p>
+
+  <h2>Article 4 — Livraison</h2>
+  <p>Les modalités de livraison sont détaillées sur la page <a href="/pages/livraison">Livraison &amp; retours</a>.</p>
+
+  <h2>Article 5 — Droit de rétractation</h2>
+  <p>Conformément à la loi, vous disposez d'un délai de 14 jours pour exercer votre droit de rétractation sur les produits non ouverts.</p>
+
+  <h2>Article 6 — Service client</h2>
+  <p>Pour toute question, contactez-nous à <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.</p>
+</LegalPage>

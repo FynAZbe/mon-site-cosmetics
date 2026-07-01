@@ -1,0 +1,80 @@
+---
+/**
+ * ProductCard.astro — Carte produit pour les grilles (home, collections).
+ * Le bouton "Ajouter" appelle la fonction globale window.cart.add() (voir cart.ts).
+ */
+import type { Product } from '../data/types';
+import { formatPrice } from '../data/products';
+import Placeholder from './Placeholder.astro';
+import Stars from './Stars.astro';
+import Icon from './Icon.astro';
+
+interface Props { product: Product; }
+const { product: p } = Astro.props;
+
+const badgeClass: Record<string, string> = {
+  bestseller: 'badge-bestseller',
+  new: 'badge-new',
+  promo: 'badge-promo',
+  clean: 'badge-clean',
+};
+const badgeLabel: Record<string, string> = {
+  bestseller: 'Best-seller',
+  new: 'Nouveau',
+  promo: 'Promo',
+  clean: 'Clean',
+};
+---
+<article class="product-card">
+  <a href={`/produits/${p.slug}`} class="pc-media" aria-label={p.name}>
+    {p.badges.length > 0 && (
+      <div class="pc-badges">
+        {p.badges.slice(0, 2).map((b) => (
+          <span class={`badge ${badgeClass[b]}`}>{badgeLabel[b]}</span>
+        ))}
+      </div>
+    )}
+    <Placeholder tint={p.tint} emoji={p.emoji} ratio="3/4" />
+  </a>
+
+  <div class="pc-body">
+    <p class="pc-sub">{p.subcategory}</p>
+    <h3 class="pc-name"><a href={`/produits/${p.slug}`}>{p.name}</a></h3>
+    <Stars rating={p.rating} count={p.reviewsCount} size={14} />
+
+    <div class="pc-footer">
+      <div class="pc-price">
+        <span class="pc-price-now">{formatPrice(p.price)}</span>
+        {p.oldPrice && <span class="pc-price-old">{formatPrice(p.oldPrice)}</span>}
+      </div>
+      <button
+        class="pc-add"
+        data-add-to-cart
+        data-slug={p.slug}
+        aria-label={`Ajouter ${p.name} au panier`}
+      >
+        <Icon name="add" size={20} />
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .pc-media { position: relative; display: block; }
+  .pc-badges { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .pc-body { padding: 14px 16px 16px; }
+  .pc-sub { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-cocoa); margin: 0 0 4px; }
+  .pc-name { font-family: var(--font-sans); font-size: 16px; font-weight: 500; margin: 0 0 8px; line-height: 1.3; }
+  .pc-name a:hover { color: var(--color-gold-deep); }
+  .pc-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .pc-price { display: flex; align-items: baseline; gap: 8px; }
+  .pc-price-now { font-size: 18px; font-weight: 600; }
+  .pc-price-old { font-size: 14px; color: var(--color-cocoa); text-decoration: line-through; }
+  .pc-add {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--radius-xs);
+    background: var(--color-espresso); color: #fff; border: none;
+    transition: background .2s ease, transform .1s ease;
+  }
+  .pc-add:hover { background: var(--color-gold-deep); transform: translateY(-1px); }
+</style>

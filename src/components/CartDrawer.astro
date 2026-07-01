@@ -1,0 +1,125 @@
+---
+/**
+ * CartDrawer.astro — Panier latéral (drawer) présent sur toutes les pages.
+ * Le contenu dynamique (articles, total, progression) est injecté par cart.ts.
+ */
+import { BRAND } from '../config/brand';
+import { productBySlug, formatPrice } from '../data/products';
+import Icon from './Icon.astro';
+
+// Produit mis en avant dans le mini-upsell "offre du jour".
+const deal = productBySlug('brume-gourmande-vanille-coco');
+---
+<!-- Voile sombre derrière le panier -->
+<div id="cart-overlay" data-close-cart aria-hidden="true"></div>
+
+<aside id="cart-drawer" class="cart-drawer" aria-label="Panier" aria-modal="true" role="dialog">
+  <header class="cart-head">
+    <h2>Mon panier</h2>
+    <button data-close-cart class="cart-close" aria-label="Fermer le panier">
+      <Icon name="close" size={24} />
+    </button>
+  </header>
+
+  <!-- Barre de progression livraison offerte -->
+  <div class="cart-progress">
+    <p id="cart-progress-msg" class="cart-progress-msg">
+      Plus que <strong>{formatPrice(BRAND.freeShippingThreshold)}</strong> pour la livraison offerte 🎉
+    </p>
+    <div class="cart-progress-track"><div id="cart-progress-fill" class="cart-progress-fill"></div></div>
+  </div>
+
+  <!-- Message panier vide -->
+  <div id="cart-empty" class="cart-empty">
+    <Icon name="local_mall" size={40} />
+    <p>Votre panier est vide.</p>
+    <a href="/collections/tous" class="btn btn-secondary">Découvrir la gamme</a>
+  </div>
+
+  <!-- Liste des articles (injectée par cart.ts) -->
+  <ul id="cart-items" class="cart-items"></ul>
+
+  <!-- Pied : offre du jour + total + commander -->
+  <div id="cart-footer" class="cart-footer">
+    {deal && (
+      <div class="cart-deal">
+        <span class="cart-deal-tag">Offre du jour</span>
+        <div class="cart-deal-media" style={`background:linear-gradient(135deg, ${deal.tint[0]}, ${deal.tint[1]})`} aria-hidden="true">
+          <span>{deal.emoji}</span>
+        </div>
+        <div class="cart-deal-info">
+          <p class="cart-deal-name">{deal.name}</p>
+          <p class="cart-deal-price"><strong>{formatPrice(deal.price)}</strong></p>
+        </div>
+        <button class="cart-deal-add" data-add-to-cart data-slug={deal.slug} aria-label={`Ajouter ${deal.name}`}>Ajouter</button>
+      </div>
+    )}
+
+    <div class="cart-total-row">
+      <span>Total estimé</span>
+      <span id="cart-total" class="cart-total">{formatPrice(0)}</span>
+    </div>
+    <p class="cart-4x">ou 4× sans frais — paiement 100% sécurisé</p>
+    <button id="cart-checkout" class="btn btn-primary btn-block">Commander</button>
+    <div class="cart-pay">
+      <span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple&nbsp;Pay</span>
+    </div>
+  </div>
+</aside>
+
+<style>
+  #cart-overlay {
+    position: fixed; inset: 0; background: rgba(44,26,14,0.45);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease; z-index: 60;
+  }
+  #cart-overlay.is-open { opacity: 1; visibility: visible; }
+
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; height: 100dvh; width: 420px; max-width: 100vw;
+    background: var(--color-cream); z-index: 70; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform .4s cubic-bezier(.25,.46,.45,.94);
+    box-shadow: -8px 0 40px rgba(44,26,14,0.12);
+  }
+  .cart-drawer.is-open { transform: translateX(0); }
+
+  .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--color-line); }
+  .cart-head h2 { font-size: 24px; }
+  .cart-close { background: none; border: none; color: var(--color-espresso); display: flex; }
+
+  .cart-progress { padding: 16px 24px; background: var(--color-sand); }
+  .cart-progress-msg { margin: 0 0 10px; font-size: 13px; color: var(--color-bronze); }
+  .cart-progress-track { height: 6px; background: #fff; border-radius: 3px; overflow: hidden; }
+  .cart-progress-fill { height: 100%; width: 0; background: var(--color-gold); border-radius: 3px; transition: width .4s ease; }
+
+  .cart-empty { display: none; text-align: center; padding: 60px 24px; color: var(--color-cocoa); }
+  .cart-empty p { margin: 12px 0 20px; }
+
+  .cart-items { list-style: none; margin: 0; padding: 8px 24px; overflow-y: auto; flex: 1; }
+  :global(.cart-line) { display: flex; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--color-line); }
+  :global(.cart-line-media) { width: 64px; height: 80px; border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  :global(.cart-line-info) { flex: 1; min-width: 0; }
+  :global(.cart-line-name) { font-weight: 500; font-size: 14px; margin: 0 0 2px; }
+  :global(.cart-line-sub) { font-size: 12px; color: var(--color-cocoa); margin: 0 0 8px; }
+  :global(.cart-qty) { display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--color-line); border-radius: 4px; padding: 2px 8px; }
+  :global(.cart-qty button) { background: none; border: none; font-size: 16px; color: var(--color-espresso); width: 20px; }
+  :global(.cart-line-end) { text-align: right; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+  :global(.cart-line-price) { font-weight: 600; }
+  :global(.cart-line-remove) { background: none; border: none; font-size: 11px; color: var(--color-cocoa); text-decoration: underline; }
+
+  .cart-footer { display: none; padding: 16px 24px 24px; border-top: 1px solid var(--color-line); background: #fff; }
+  .cart-deal { display: flex; align-items: center; gap: 12px; background: var(--color-cream); border: 1px dashed var(--color-gold); border-radius: 6px; padding: 10px; margin-bottom: 16px; position: relative; }
+  .cart-deal-tag { position: absolute; top: -9px; left: 12px; background: var(--color-terracotta); color: #fff; font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; }
+  .cart-deal-media { width: 44px; height: 44px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .cart-deal-info { flex: 1; }
+  .cart-deal-name { font-size: 13px; font-weight: 500; margin: 0; }
+  .cart-deal-price { font-size: 13px; margin: 2px 0 0; color: var(--color-gold-deep); }
+  .cart-deal-add { background: var(--color-espresso); color: #fff; border: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 8px 12px; border-radius: 3px; }
+
+  .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; margin-bottom: 4px; }
+  .cart-total { font-size: 22px; font-weight: 600; }
+  .cart-4x { font-size: 12px; color: var(--color-cocoa); margin: 0 0 14px; }
+  .cart-pay { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  .cart-pay span { font-size: 10px; color: var(--color-cocoa); border: 1px solid var(--color-line); border-radius: 3px; padding: 3px 6px; }
+
+  @media (max-width: 480px) { .cart-drawer { width: 100vw; } }
+</style>

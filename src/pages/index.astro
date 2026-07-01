@@ -1,0 +1,259 @@
+---
+/**
+ * index.astro — Page d'accueil.
+ * Sections : Hero · Catégories · Univers · Best-sellers · Chiffres · Sets · Avis · Newsletter
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND } from '../config/brand';
+import { CATEGORIES } from '../data/categories';
+import { PRODUCTS, bestsellers, productsByCategory } from '../data/products';
+import ProductCard from '../components/ProductCard.astro';
+import Trustbar from '../components/Trustbar.astro';
+import Stars from '../components/Stars.astro';
+import Icon from '../components/Icon.astro';
+
+const featured = bestsellers().slice(0, 8);
+const sets = productsByCategory('sets');
+
+// 4 catégories vedettes affichées en grandes images.
+const heroCats = CATEGORIES.filter((c) => ['bronzage', 'corps', 'brumes', 'sets'].includes(c.id));
+
+// Quelques avis pour le slider (piochés dans les produits).
+const homeReviews = [
+  PRODUCTS[0].reviews[0], PRODUCTS[5].reviews[1], PRODUCTS[11].reviews[0], PRODUCTS[15].reviews[2],
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: BRAND.name,
+  description: BRAND.description,
+  slogan: BRAND.tagline,
+};
+---
+<BaseLayout jsonLd={jsonLd}>
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="background:linear-gradient(120deg, #F2E4CC 0%, #F5C5A3 45%, #E8934A 100%)">
+    <div class="hero-emoji" aria-hidden="true">🌅</div>
+    <div class="container hero-content">
+      <span class="hero-eyebrow">Nouveauté été</span>
+      <h1 class="hero-title">Révèle ton éclat<br />solaire, toute l'année</h1>
+      <p class="hero-sub">
+        Autobronzants clean, brumes parfumées et soins sensoriels.
+        Un hâle naturel et des senteurs signature, sans soleil ni compromis.
+      </p>
+      <div class="hero-cta">
+        <a href="/collections/tous" class="btn btn-primary">Découvrir la gamme</a>
+        <a href="/collections/bronzage" class="btn btn-secondary">Nos best-sellers</a>
+      </div>
+      <div class="hero-proof">
+        <Stars rating={4.9} size={16} />
+        <span>Noté « {BRAND.proof.rating} » par {BRAND.proof.customers} clientes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATÉGORIES ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Explorer</span>
+        <h2 class="section-title">Nos univers</h2>
+      </div>
+      <div class="cat-grid">
+        {heroCats.map((cat) => (
+          <a href={`/collections/${cat.slug}`} class="cat-card reveal" style={`background:linear-gradient(150deg, ${cat.tint[0]}, ${cat.tint[1]})`}>
+            <span class="cat-emoji" aria-hidden="true">{cat.emoji}</span>
+            <div class="cat-body">
+              <h3 class="cat-name">{cat.name}</h3>
+              <p class="cat-tag">{cat.tagline}</p>
+              <span class="cat-link">Découvrir <Icon name="arrow_forward" size={18} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIVERS DE MARQUE ============ -->
+  <section class="universe">
+    <div class="container universe-grid">
+      <div class="universe-media" aria-hidden="true">
+        <div class="universe-ph" style="background:linear-gradient(135deg,#F2D5C0,#C9974A)"><span>🌴</span></div>
+      </div>
+      <div class="universe-text reveal">
+        <span class="eyebrow">Notre histoire</span>
+        <h2 class="section-title">La beauté qui se ressent</h2>
+        <p>
+          {BRAND.name} est née d'une conviction simple : un soin doit être aussi
+          plaisant à vivre qu'efficace. Nous imaginons des textures sensorielles
+          et des senteurs signature, composées avec un nez de Grasse, pour
+          transformer chaque geste en petite parenthèse solaire.
+        </p>
+        <ul class="universe-pillars">
+          <li><Icon name="wb_sunny" size={24} /> <div><strong>Glow naturel</strong><span>Un hâle crédible, sans UV, pour toutes les carnations.</span></div></li>
+          <li><Icon name="local_florist" size={24} /> <div><strong>Senteurs signature</strong><span>Des accords olfactifs travaillés comme un parfum.</span></div></li>
+          <li><Icon name="eco" size={24} /> <div><strong>Clean & responsable</strong><span>Des formules propres, fabriquées en France et au Royaume-Uni.</span></div></li>
+        </ul>
+        <a href="/notre-univers" class="btn btn-secondary">Notre univers</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEST-SELLERS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Vos coups de cœur</span>
+          <h2 class="section-title">Les best-sellers</h2>
+        </div>
+        <a href="/collections/tous" class="section-link">Tout voir <Icon name="arrow_forward" size={18} /></a>
+      </div>
+      <div class="product-grid">
+        {featured.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BANNIÈRE CHIFFRES ============ -->
+  <section class="figures">
+    <div class="container figures-grid">
+      <div><span class="fig-num">{BRAND.proof.customers}</span><span class="fig-label">clientes conquises</span></div>
+      <div><span class="fig-num">{BRAND.proof.stores}</span><span class="fig-label">points de vente</span></div>
+      <div><span class="fig-num">{BRAND.proof.rating}</span><span class="fig-label">note moyenne · {BRAND.proof.reviewsCount} avis</span></div>
+      <div><span class="fig-num">100%</span><span class="fig-label">formules clean</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SETS & ROUTINES ============ -->
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Malin & complet</span>
+        <h2 class="section-title">Sets & routines</h2>
+      </div>
+      <div class="product-grid product-grid--3">
+        {sets.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVIS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Elles en parlent</span>
+        <h2 class="section-title">Ce qu'elles en pensent</h2>
+      </div>
+      <div class="reviews-grid">
+        {homeReviews.map((r) => (
+          <figure class="review-card reveal">
+            <Stars rating={r.rating} size={16} />
+            <blockquote class="review-quote">« {r.text} »</blockquote>
+            <figcaption class="review-author">{r.author} — {r.city}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter">
+    <div class="container newsletter-inner">
+      <h2 class="newsletter-title">Rejoins l'univers {BRAND.name}</h2>
+      <p class="newsletter-sub">-15% sur ta première commande, avant-premières et conseils glow.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset(); document.getElementById('nl-ok').style.display='block';">
+        <input type="email" required placeholder="ton@email.com" class="field" aria-label="Ton adresse e-mail" />
+        <button type="submit" class="btn btn-primary">Je m'inscris</button>
+      </form>
+      <p id="nl-ok" class="newsletter-ok" style="display:none">Merci ! Ton code arrive par mail 💌</p>
+    </div>
+  </section>
+
+  <Trustbar />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: 88vh; display: flex; align-items: center; overflow: hidden; }
+  .hero-emoji { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); font-size: clamp(140px, 32vw, 420px); opacity: .5; filter: drop-shadow(0 10px 40px rgba(44,26,14,.2)); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; padding-block: 80px; }
+  .hero-eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--color-espresso); background: rgba(255,255,255,.5); padding: 6px 14px; border-radius: 30px; margin-bottom: 20px; }
+  .hero-title { font-size: clamp(40px, 6.5vw, 76px); font-weight: 300; line-height: 1.05; color: var(--color-espresso); }
+  .hero-sub { font-size: clamp(15px, 2vw, 18px); line-height: 1.6; color: var(--color-espresso); opacity: .82; max-width: 46ch; margin: 22px 0 32px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-proof { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 14px; color: var(--color-espresso); }
+
+  /* Sections génériques */
+  .section { padding: 80px 0; }
+  .section--sand { background: var(--color-sand); }
+  .section-head { margin-bottom: 40px; }
+  .section-head--row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .section-title { font-size: clamp(30px, 4.5vw, 46px); font-weight: 400; margin-top: 6px; }
+  .section-link { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--color-gold-deep); white-space: nowrap; }
+  .section-link:hover { gap: 8px; }
+
+  /* Grille catégories */
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cat-card { position: relative; display: flex; align-items: flex-end; min-height: 320px; border-radius: 12px; overflow: hidden; padding: 28px; transition: transform .3s ease, box-shadow .3s ease; }
+  .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .cat-emoji { position: absolute; top: 20px; right: 24px; font-size: 72px; opacity: .55; }
+  .cat-body { position: relative; z-index: 1; background: rgba(253,246,238,.86); backdrop-filter: blur(2px); padding: 20px 24px; border-radius: 10px; max-width: 340px; }
+  .cat-name { font-size: 26px; }
+  .cat-tag { font-size: 14px; color: var(--color-bronze); margin: 6px 0 12px; line-height: 1.4; }
+  .cat-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--color-gold-deep); }
+  .cat-card:hover .cat-link { gap: 10px; }
+
+  /* Univers */
+  .universe { background: var(--color-blush); padding: 90px 0; }
+  .universe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .universe-ph { aspect-ratio: 4/5; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 120px; box-shadow: var(--shadow-md); }
+  .universe-text p { font-size: 16px; line-height: 1.75; color: var(--color-bronze); margin: 18px 0 26px; max-width: 48ch; }
+  .universe-pillars { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .universe-pillars li { display: flex; gap: 14px; align-items: flex-start; }
+  .universe-pillars :global(.material-symbols-outlined) { color: var(--color-gold-deep); flex-shrink: 0; }
+  .universe-pillars strong { display: block; font-size: 15px; }
+  .universe-pillars span { font-size: 14px; color: var(--color-bronze); }
+
+  /* Grilles produits */
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .product-grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+  /* Chiffres */
+  .figures { background: var(--color-espresso); color: #fff; padding: 56px 0; }
+  .figures-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .fig-num { display: block; font-family: var(--font-display); font-size: clamp(34px, 5vw, 52px); color: var(--color-gold); line-height: 1; }
+  .fig-label { display: block; font-size: 13px; letter-spacing: .04em; color: rgba(255,255,255,.75); margin-top: 8px; }
+
+  /* Avis */
+  .reviews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .review-card { background: #fff; border: 1px solid var(--color-line); border-radius: 10px; padding: 24px; }
+  .review-quote { font-family: var(--font-display); font-size: 19px; line-height: 1.5; margin: 14px 0 16px; color: var(--color-espresso); }
+  .review-author { font-size: 13px; font-weight: 600; color: var(--color-bronze); }
+
+  /* Newsletter */
+  .newsletter { background: var(--color-espresso); color: #fff; padding: 80px 0; text-align: center; }
+  .newsletter-title { font-size: clamp(30px, 4.5vw, 46px); color: #fff; }
+  .newsletter-sub { color: rgba(255,255,255,.75); margin: 12px 0 28px; }
+  .newsletter-form { display: flex; gap: 10px; max-width: 480px; margin: 0 auto; }
+  .newsletter-form .field { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #fff; }
+  .newsletter-form .field::placeholder { color: rgba(255,255,255,.5); }
+  .newsletter-ok { color: var(--color-gold); margin-top: 16px; }
+
+  /* Responsive */
+  @media (max-width: 1023px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    .universe-grid { grid-template-columns: 1fr; gap: 32px; }
+    .figures-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  }
+  @media (max-width: 767px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    .product-grid--3 { grid-template-columns: repeat(2, 1fr); }
+    .newsletter-form { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    .product-grid, .product-grid--3, .reviews-grid { grid-template-columns: 1fr; }
+  }
+</style>

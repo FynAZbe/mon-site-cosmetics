@@ -1,0 +1,189 @@
+---
+/**
+ * collections/[slug].astro — Page collection (grille + filtres + tri).
+ * Génère une page par catégorie + une page "tous".
+ * Le filtrage et le tri se font côté client (JS léger, sans rechargement).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../../data/categories';
+import { PRODUCTS, productsByCategory } from '../../data/products';
+import ProductCard from '../../components/ProductCard.astro';
+import Trustbar from '../../components/Trustbar.astro';
+import Icon from '../../components/Icon.astro';
+
+export function getStaticPaths() {
+  // Une route "tous" + une route par catégorie.
+  const paths = [
+    {
+      params: { slug: 'tous' },
+      props: {
+        title: 'Tous les produits',
+        description: 'Découvrez toute la gamme : autobronzants, brumes parfumées, soins corps, baumes à lèvres, accessoires et coffrets.',
+        products: PRODUCTS,
+        catId: 'tous',
+        tint: ['#F2E4CC', '#E8934A'],
+        emoji: '🌴',
+      },
+    },
+    ...CATEGORIES.map((c) => ({
+      params: { slug: c.slug },
+      props: {
+        title: c.name,
+        description: c.description,
+        products: productsByCategory(c.id),
+        catId: c.id,
+        tint: c.tint,
+        emoji: c.emoji,
+      },
+    })),
+  ];
+  return paths;
+}
+
+const { title, description, products, catId, tint, emoji } = Astro.props;
+
+// Familles olfactives présentes (pour le filtre des brumes).
+const olfactories = [...new Set(products.map((p) => p.olfactory).filter(Boolean))];
+const hasOlfactory = olfactories.length > 0;
+---
+<BaseLayout title={title} description={description}>
+  <!-- En-tête de collection -->
+  <section class="col-hero" style={`background:linear-gradient(120deg, ${tint[0]}, ${tint[1]})`}>
+    <div class="col-hero-emoji" aria-hidden="true">{emoji}</div>
+    <div class="container col-hero-content">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a> <span>/</span> <span>{title}</span>
+      </nav>
+      <h1 class="col-title">{title}</h1>
+      <p class="col-desc">{description}</p>
+    </div>
+  </section>
+
+  <!-- Barre de filtres / tri -->
+  <div class="col-toolbar">
+    <div class="container col-toolbar-inner">
+      <div class="col-filters" role="group" aria-label="Filtres">
+        <button class="chip is-active" data-filter="all">Tout <span data-count-all></span></button>
+        <button class="chip" data-filter="bestseller">Best-sellers</button>
+        <button class="chip" data-filter="promo">En promo</button>
+        <button class="chip" data-filter="new">Nouveautés</button>
+        {hasOlfactory && olfactories.map((o) => (
+          <button class="chip" data-filter={`olf:${o}`}>{o}</button>
+        ))}
+      </div>
+      <label class="col-sort">
+        <span>Trier</span>
+        <select id="sort-select" class="field">
+          <option value="popular">Popularité</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="rating">Mieux notés</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- Grille produits -->
+  <section class="section">
+    <div class="container">
+      <p class="col-result-count"><span id="result-count">{products.length}</span> produit(s)</p>
+      <div class="product-grid" id="product-grid">
+        {products.map((p) => (
+          <div
+            class="grid-item"
+            data-badges={p.badges.join(',')}
+            data-olf={p.olfactory ?? ''}
+            data-price={p.price}
+            data-rating={p.rating}
+            data-reviews={p.reviewsCount}
+          >
+            <ProductCard product={p} />
+          </div>
+        ))}
+      </div>
+      <p id="no-result" class="col-no-result" style="display:none">Aucun produit ne correspond à ce filtre.</p>
+    </div>
+  </section>
+
+  <Trustbar />
+</BaseLayout>
+
+<style>
+  .col-hero { position: relative; overflow: hidden; padding: 56px 0; }
+  .col-hero-emoji { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); font-size: clamp(100px, 20vw, 240px); opacity: .45; }
+  .col-hero-content { position: relative; z-index: 1; }
+  .breadcrumb { font-size: 13px; color: var(--color-bronze); margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+  .breadcrumb a:hover { color: var(--color-gold-deep); }
+  .col-title { font-size: clamp(34px, 5vw, 54px); }
+  .col-desc { font-size: 15px; line-height: 1.6; color: var(--color-espresso); opacity: .8; max-width: 56ch; margin-top: 12px; }
+
+  .col-toolbar { position: sticky; top: 76px; z-index: 30; background: var(--color-cream); border-bottom: 1px solid var(--color-line); padding: 14px 0; }
+  .col-toolbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .col-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: #fff; border: 1px solid var(--color-line); border-radius: 30px; padding: 8px 16px; font-size: 13px; font-weight: 500; color: var(--color-bronze); text-transform: capitalize; transition: all .2s ease; }
+  .chip:hover { border-color: var(--color-gold); color: var(--color-espresso); }
+  .chip.is-active { background: var(--color-espresso); border-color: var(--color-espresso); color: #fff; }
+  .col-sort { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--color-bronze); }
+  .col-sort .field { width: auto; padding: 8px 12px; }
+
+  .col-result-count { font-size: 13px; color: var(--color-cocoa); margin: 0 0 20px; }
+  .col-no-result { text-align: center; padding: 40px; color: var(--color-cocoa); }
+
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  @media (max-width: 1023px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .col-toolbar { top: 64px; } }
+  @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // Filtrage + tri côté client, sans rechargement de page.
+  function initCollection() {
+    const grid = document.getElementById('product-grid');
+    if (!grid) return;
+    const items = Array.from(grid.querySelectorAll('.grid-item')) as HTMLElement[];
+    const chips = Array.from(document.querySelectorAll('.chip')) as HTMLElement[];
+    const sortSel = document.getElementById('sort-select') as HTMLSelectElement | null;
+    const countEl = document.getElementById('result-count');
+    const noResult = document.getElementById('no-result');
+    let filter = 'all';
+
+    const apply = () => {
+      let visible = 0;
+      items.forEach((it) => {
+        const badges = (it.dataset.badges || '').split(',');
+        const olf = it.dataset.olf || '';
+        let show = true;
+        if (filter === 'all') show = true;
+        else if (filter.startsWith('olf:')) show = olf === filter.slice(4);
+        else show = badges.includes(filter);
+        it.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = String(visible);
+      if (noResult) noResult.style.display = visible === 0 ? 'block' : 'none';
+    };
+
+    const sort = () => {
+      const mode = sortSel?.value || 'popular';
+      const sorted = [...items].sort((a, b) => {
+        const pa = parseFloat(a.dataset.price || '0'), pb = parseFloat(b.dataset.price || '0');
+        const ra = parseFloat(a.dataset.rating || '0'), rb = parseFloat(b.dataset.rating || '0');
+        const va = parseInt(a.dataset.reviews || '0'), vb = parseInt(b.dataset.reviews || '0');
+        if (mode === 'price-asc') return pa - pb;
+        if (mode === 'price-desc') return pb - pa;
+        if (mode === 'rating') return rb - ra;
+        return vb - va; // popularité = nombre d'avis
+      });
+      sorted.forEach((el) => grid.appendChild(el));
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      filter = chip.dataset.filter || 'all';
+      apply();
+    }));
+    sortSel?.addEventListener('change', sort);
+  }
+  initCollection();
+  document.addEventListener('astro:page-load', initCollection);
+</script>

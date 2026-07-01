@@ -1,0 +1,38 @@
+---
+/**
+ * Trustbar.astro — Barre de réassurance (4 colonnes) en bas des pages.
+ */
+import { BRAND } from '../config/brand';
+import Icon from './Icon.astro';
+
+const items = [
+  { icon: 'storefront', title: `${BRAND.proof.stores} points de vente`, text: `Pharmacies & instituts — ${BRAND.proof.countries}` },
+  { icon: 'lock', title: 'Paiement sécurisé', text: 'Carte, Apple Pay, PayPal, 4× sans frais' },
+  { icon: 'favorite', title: `${BRAND.proof.customers} clientes`, text: `Noté « ${BRAND.proof.rating} » sur les avis vérifiés` },
+  { icon: 'support_agent', title: 'Service client 6j/7', text: `À votre écoute : ${BRAND.email}` },
+];
+---
+<section class="trustbar">
+  <div class="container trustbar-grid">
+    {items.map((it) => (
+      <div class="trust-item">
+        <Icon name={it.icon} size={30} class="trust-icon" />
+        <div>
+          <p class="trust-title">{it.title}</p>
+          <p class="trust-text">{it.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .trustbar { background: var(--color-sand); padding: 40px 0; }
+  .trustbar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .trust-item { display: flex; gap: 14px; align-items: flex-start; }
+  .trust-icon { color: var(--color-gold-deep); flex-shrink: 0; }
+  .trust-title { font-weight: 600; font-size: 14px; margin: 0 0 4px; }
+  .trust-text { font-size: 13px; color: var(--color-bronze); margin: 0; line-height: 1.5; }
+  @media (max-width: 900px) { .trustbar-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+  @media (max-width: 520px) { .trustbar-grid { grid-template-columns: 1fr; } }
+</style>

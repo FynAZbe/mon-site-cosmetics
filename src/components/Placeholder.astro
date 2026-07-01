@@ -1,0 +1,65 @@
+---
+/**
+ * Placeholder.astro — Visuel de remplacement (dégradé chaud + pictogramme).
+ *
+ * 👉 POUR METTRE DE VRAIES PHOTOS PLUS TARD :
+ *    Remplace ce composant par le composant <Image> d'Astro :
+ *      import { Image } from 'astro:assets';
+ *      import photo from '../assets/images/mon-produit.jpg';
+ *      <Image src={photo} alt="..." />
+ *    Astro optimisera automatiquement (WebP/AVIF, lazy-loading).
+ *
+ * Ici, on génère un bloc dégradé léger (zéro fichier image, chargement instantané).
+ */
+interface Props {
+  tint?: [string, string]; // couleurs du dégradé [from, to]
+  emoji?: string;          // pictogramme central
+  label?: string;          // légende optionnelle
+  ratio?: string;          // aspect-ratio CSS (ex "3/4", "1/1", "16/9")
+  rounded?: boolean;
+  class?: string;
+}
+const {
+  tint = ['#F2E4CC', '#E8934A'],
+  emoji = '🌴',
+  label,
+  ratio = '3/4',
+  rounded = false,
+  class: className = '',
+} = Astro.props;
+---
+<div
+  class={`ph ${rounded ? 'ph-rounded' : ''} ${className}`}
+  style={`aspect-ratio:${ratio}; background:linear-gradient(135deg, ${tint[0]} 0%, ${tint[1]} 100%);`}
+  role="img"
+  aria-label={label ?? 'Visuel produit (placeholder)'}
+>
+  <span class="ph-emoji" aria-hidden="true">{emoji}</span>
+  {label && <span class="ph-label">{label}</span>}
+</div>
+
+<style>
+  .ph {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .ph-rounded { border-radius: 8px; }
+  .ph-emoji {
+    font-size: clamp(40px, 9vw, 88px);
+    filter: drop-shadow(0 4px 12px rgba(44, 26, 14, 0.15));
+    line-height: 1;
+  }
+  .ph-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(44, 26, 14, 0.55);
+    font-weight: 600;
+  }
+</style>

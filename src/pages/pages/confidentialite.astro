@@ -1,0 +1,23 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { BRAND } from '../../config/brand';
+---
+<LegalPage title="Politique de confidentialité" description="Gestion de vos données personnelles." updated="1er juillet 2026">
+  <p><em>⚠️ Modèle simplifié à faire valider (RGPD) avant mise en ligne.</em></p>
+
+  <h2>Données collectées</h2>
+  <p>Nous collectons les données que vous nous transmettez lors de la création d'un compte, d'une commande ou d'une inscription à la newsletter : nom, adresse e-mail, adresse de livraison et historique de commandes.</p>
+
+  <h2>Utilisation des données</h2>
+  <ul>
+    <li>Traiter et livrer vos commandes ;</li>
+    <li>Vous envoyer nos actualités si vous y avez consenti ;</li>
+    <li>Améliorer votre expérience sur le site.</li>
+  </ul>
+
+  <h2>Vos droits</h2>
+  <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. Pour l'exercer, écrivez-nous à <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.</p>
+
+  <h2>Cookies</h2>
+  <p>Ce site utilise des cookies strictement nécessaires à son fonctionnement (dont le panier). Aucune donnée n'est partagée avec des tiers à des fins publicitaires sans votre consentement.</p>
+</LegalPage>

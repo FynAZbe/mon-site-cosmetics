@@ -1,0 +1,253 @@
+/* ============================================================================
+   GLOBAL.CSS — Design system [NOM_MARQUE]
+   Source de vérité visuelle du site (voir DESIGN.md).
+   Tailwind v4 : les tokens sont exposés via @theme pour générer des classes
+   utilitaires (ex: bg-gold, text-espresso, font-display...).
+   ============================================================================ */
+
+@import "tailwindcss";
+
+/* --- Polices auto-hébergées (aucune requête externe) ---------------------- */
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+
+/* ============================================================================
+   1. TOKENS — exposés à Tailwind via @theme
+   Chaque couleur a été vérifiée pour le contraste WCAG AA (voir DESIGN.md §2).
+   ============================================================================ */
+@theme {
+  /* Couleurs primaires */
+  --color-cream:     #FDF6EE; /* fond principal, ivoire chaud            */
+  --color-sand:      #F2E4CC; /* fonds sections alternées                */
+  --color-gold:      #C9974A; /* accent principal, CTA                   */
+  --color-gold-deep: #8A6420; /* hover CTA, prix, labels (4.9:1 s/ cream)*/
+  --color-bronze:    #8B5E3C; /* textes secondaires, icônes             */
+  --color-espresso:  #2C1A0E; /* texte principal, logo (14.2:1 s/ cream)*/
+
+  /* Couleurs secondaires */
+  --color-peach:     #F5C5A3;
+  --color-mango:     #E8934A; /* badge BEST SELLER                       */
+  --color-blush:     #F2D5C0; /* fonds "univers"                         */
+  --color-sage:      #C8D5BE; /* badge clean/naturel                     */
+  --color-terracotta:#A84426; /* badges promos, urgence (5.9:1 s/ white)*/
+
+  /* Fonctionnelles */
+  --color-cocoa:     #795B45; /* prix barrés, labels secondaires (5.8:1)*/
+  --color-line:      #E8D5BF; /* bordures, séparateurs                   */
+
+  /* Typographie */
+  --font-display: "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Rayons */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Ombres (teintées espresso) */
+  --shadow-xs: 0 1px 4px rgba(44,26,14,0.06);
+  --shadow-sm: 0 2px 12px rgba(44,26,14,0.08);
+  --shadow-md: 0 8px 32px rgba(44,26,14,0.10);
+  --shadow-lg: 0 16px 48px rgba(44,26,14,0.14);
+
+  /* Largeur de conteneur */
+  --breakpoint-xl: 1320px;
+}
+
+/* ============================================================================
+   2. RESET & BASE
+   ============================================================================ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Titres en Cormorant par défaut */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+
+/* Focus visible accessible sur tous les éléments interactifs */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Lien d'évitement (accessibilité clavier) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-espresso);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* ============================================================================
+   3. UTILITAIRES DE COMPOSITION
+   ============================================================================ */
+
+/* Conteneur centré standard */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) { .container { padding-inline: 32px; } }
+@media (min-width: 1024px){ .container { padding-inline: 48px; } }
+
+/* Surtitre en petites capitales gold */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+/* ============================================================================
+   4. COMPOSANTS RÉUTILISABLES
+   ============================================================================ */
+
+/* --- Boutons -------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 15px 34px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .1s ease, border-color .2s ease;
+}
+.btn-primary { background: var(--color-gold); color: var(--color-espresso); }
+.btn-primary:hover { background: var(--color-gold-deep); color: #fff; transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--color-espresso); border-color: var(--color-espresso); }
+.btn-secondary:hover { background: var(--color-espresso); color: #fff; }
+.btn-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+.btn-light:hover { background: #fff; color: var(--color-espresso); border-color:#fff; }
+.btn-block { width: 100%; }
+
+/* --- Badges --------------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  line-height: 1.4;
+}
+/* Texte foncé sur mango/sable pour garantir le contraste AA (voir QA). */
+.badge-bestseller { background: var(--color-mango);      color: var(--color-espresso); }
+.badge-new        { background: var(--color-sage);       color: var(--color-espresso); }
+.badge-promo      { background: var(--color-terracotta); color: #fff; }
+.badge-clean      { background: var(--color-sand);       color: #5E3F28; }
+
+/* --- Carte produit -------------------------------------------------------- */
+.product-card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+/* --- Accordéon (élément <details> natif, sans JS) ------------------------- */
+.accordion { border-bottom: 1px solid var(--color-line); }
+.accordion > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.accordion > summary::-webkit-details-marker { display: none; }
+.accordion > summary .acc-icon { transition: transform .28s ease; color: var(--color-gold-deep); font-size: 20px; }
+.accordion[open] > summary .acc-icon { transform: rotate(45deg); }
+.accordion .acc-body { padding-bottom: 20px; color: var(--color-bronze); font-size: 14px; line-height: 1.7; }
+
+/* --- Champ de saisie ------------------------------------------------------ */
+.field {
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  padding: 14px 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-espresso);
+  width: 100%;
+}
+.field::placeholder { color: var(--color-cocoa); }
+.field:focus { outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(201,151,74,.15); }
+
+/* ============================================================================
+   5. ANIMATIONS
+   ============================================================================ */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+
+/* Apparition douce au scroll (activée par un peu de JS non bloquant) */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Respect des préférences de mouvement réduit (accessibilité) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

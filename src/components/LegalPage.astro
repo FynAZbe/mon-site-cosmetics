@@ -1,0 +1,33 @@
+---
+/**
+ * LegalPage.astro — Gabarit commun aux pages de texte (légal, livraison...).
+ * ⚠️ Les textes légaux ci-dessous sont des MODÈLES à personnaliser/valider
+ *    avec un professionnel avant mise en ligne réelle.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { title: string; description?: string; updated?: string; }
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <section class="legal">
+    <div class="container legal-inner">
+      <h1 class="legal-title">{title}</h1>
+      {updated && <p class="legal-updated">Dernière mise à jour : {updated}</p>}
+      <div class="legal-body prose"><slot /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { padding: 64px 0; }
+  .legal-inner { max-width: 760px; }
+  .legal-title { font-size: clamp(32px, 5vw, 48px); margin-bottom: 8px; }
+  .legal-updated { font-size: 13px; color: var(--color-cocoa); margin-bottom: 32px; }
+  .prose :global(h2) { font-family: var(--font-display); font-size: 26px; margin: 36px 0 12px; }
+  .prose :global(h3) { font-family: var(--font-sans); font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+  .prose :global(p) { font-size: 15px; line-height: 1.8; color: var(--color-bronze); margin: 0 0 16px; }
+  .prose :global(ul) { margin: 0 0 16px; padding-left: 20px; }
+  .prose :global(li) { font-size: 15px; line-height: 1.7; color: var(--color-bronze); margin-bottom: 6px; }
+  .prose :global(a) { color: var(--color-gold-deep); text-decoration: underline; }
+  .prose :global(strong) { color: var(--color-espresso); }
+</style>

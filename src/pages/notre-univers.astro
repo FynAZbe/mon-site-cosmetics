@@ -1,0 +1,105 @@
+---
+/**
+ * notre-univers.astro — Page éditoriale "histoire de marque".
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND } from '../config/brand';
+import Trustbar from '../components/Trustbar.astro';
+import Icon from '../components/Icon.astro';
+
+const values = [
+  { icon: 'wb_sunny', title: 'Le glow avant tout', text: "Un hâle lumineux et crédible, sans exposition, pensé pour révéler toutes les carnations." },
+  { icon: 'local_florist', title: 'Des senteurs de parfumeur', text: 'Nos accords olfactifs sont composés avec un nez de Grasse, comme un véritable parfum.' },
+  { icon: 'eco', title: 'Clean & responsable', text: 'Des formules propres, sans ingrédients controversés, fabriquées en France et au Royaume-Uni.' },
+  { icon: 'favorite', title: 'Le plaisir du geste', text: 'Des textures sensorielles qui transforment la routine en petit rituel de bien-être.' },
+];
+---
+<BaseLayout title="Notre univers" description={`L'histoire de ${BRAND.name} : une beauté solaire, sensorielle et clean.`}>
+  <section class="uni-hero" style="background:linear-gradient(120deg,#F2D5C0,#E8934A)">
+    <div class="uni-hero-emoji" aria-hidden="true">🌴</div>
+    <div class="container uni-hero-content">
+      <span class="eyebrow">Notre univers</span>
+      <h1 class="uni-title">La beauté qui se ressent</h1>
+      <p class="uni-lead">
+        {BRAND.name} imagine une beauté solaire et joyeuse, où l'efficacité rencontre le plaisir.
+        Notre promesse : révéler ton éclat, toute l'année.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container uni-story">
+      <div class="uni-story-text">
+        <span class="eyebrow">Le point de départ</span>
+        <h2 class="uni-h2">Une envie de soleil, sans compromis</h2>
+        <p>
+          Tout commence par une frustration simple : pourquoi les autobronzants sentaient-ils
+          si mauvais et laissaient-ils si souvent des traces ? Nous avons voulu réconcilier
+          le hâle parfait avec le plaisir d'un soin agréable à porter.
+        </p>
+        <p>
+          De cette obsession sont nées des formules nouvelle génération : un teint doré
+          naturel, des textures qui ne collent pas, et surtout des senteurs signature
+          qui donnent envie de se re-parfumer toute la journée.
+        </p>
+      </div>
+      <div class="uni-story-media" aria-hidden="true">
+        <div class="uni-ph" style="background:linear-gradient(135deg,#F5C5A3,#C9974A)"><span>🌞</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Nos valeurs</span><h2 class="uni-h2">Ce qui nous guide</h2></div>
+      <div class="uni-values">
+        {values.map((v) => (
+          <div class="uni-value reveal">
+            <span class="uni-value-icon"><Icon name={v.icon} size={30} /></span>
+            <h3 class="uni-value-title">{v.title}</h3>
+            <p class="uni-value-text">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="uni-cta">
+    <div class="container">
+      <h2 class="uni-cta-title">Prête à révéler ton éclat ?</h2>
+      <a href="/collections/tous" class="btn btn-primary">Découvrir la gamme</a>
+    </div>
+  </section>
+
+  <Trustbar />
+</BaseLayout>
+
+<style>
+  .uni-hero { position: relative; overflow: hidden; padding: 90px 0; }
+  .uni-hero-emoji { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); font-size: clamp(120px, 24vw, 300px); opacity: .4; }
+  .uni-hero-content { position: relative; z-index: 1; max-width: 620px; }
+  .uni-title { font-size: clamp(38px, 6vw, 64px); font-weight: 300; margin: 14px 0; }
+  .uni-lead { font-size: 17px; line-height: 1.7; color: var(--color-espresso); opacity: .82; max-width: 52ch; }
+
+  .section { padding: 80px 0; }
+  .section--sand { background: var(--color-sand); }
+  .section-head { margin-bottom: 40px; text-align: center; }
+  .uni-h2 { font-size: clamp(28px, 4vw, 44px); margin-top: 6px; }
+
+  .uni-story { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .uni-story-text p { font-size: 16px; line-height: 1.8; color: var(--color-bronze); margin: 16px 0 0; }
+  .uni-ph { aspect-ratio: 4/5; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 120px; box-shadow: var(--shadow-md); }
+
+  .uni-values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .uni-value { background: #fff; border-radius: 12px; padding: 32px 24px; text-align: center; }
+  .uni-value-icon { display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-blush); color: var(--color-gold-deep); margin-bottom: 16px; }
+  .uni-value-title { font-family: var(--font-sans); font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  .uni-value-text { font-size: 14px; line-height: 1.6; color: var(--color-bronze); margin: 0; }
+
+  .uni-cta { text-align: center; padding: 80px 0; }
+  .uni-cta-title { font-size: clamp(28px, 4vw, 42px); margin-bottom: 26px; }
+
+  @media (max-width: 1023px) { .uni-values { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 767px) { .uni-story { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 480px) { .uni-values { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,94 @@
+---
+/**
+ * Footer.astro — Pied de page : liens, réseaux, newsletter, moyens de paiement.
+ */
+import { BRAND } from '../config/brand';
+import { CATEGORIES } from '../data/categories';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-top">
+    <!-- Colonne marque + newsletter -->
+    <div class="footer-brand">
+      <span class="logo-name">{BRAND.name}</span>
+      <p class="footer-desc">{BRAND.description}</p>
+
+      <form class="footer-news" onsubmit="event.preventDefault(); this.reset(); this.querySelector('.footer-news-ok').style.display='block';">
+        <label for="news-email" class="footer-news-label">Rejoins l'univers {BRAND.name} · -15% sur ta 1ʳᵉ commande</label>
+        <div class="footer-news-row">
+          <input id="news-email" type="email" required placeholder="ton@email.com" class="field" />
+          <button type="submit" class="btn btn-primary">S'inscrire</button>
+        </div>
+        <p class="footer-news-ok" style="display:none">Merci ! Vérifie ta boîte mail 💌</p>
+      </form>
+
+      <div class="footer-social" aria-label="Réseaux sociaux">
+        <a href={BRAND.social.instagram} aria-label="Instagram"><Icon name="photo_camera" size={20} /></a>
+        <a href={BRAND.social.tiktok} aria-label="TikTok"><Icon name="music_note" size={20} /></a>
+        <a href={BRAND.social.facebook} aria-label="Facebook"><Icon name="thumb_up" size={20} /></a>
+        <a href={BRAND.social.youtube} aria-label="YouTube"><Icon name="smart_display" size={20} /></a>
+      </div>
+    </div>
+
+    <!-- Colonne Boutique -->
+    <div class="footer-col">
+      <p class="footer-col-title">Boutique</p>
+      <ul>
+        <li><a href="/collections/tous">Tous les produits</a></li>
+        {CATEGORIES.map((c) => <li><a href={`/collections/${c.slug}`}>{c.name}</a></li>)}
+      </ul>
+    </div>
+
+    <!-- Colonne Aide / Légal -->
+    <div class="footer-col">
+      <p class="footer-col-title">Aide & infos</p>
+      <ul>
+        <li><a href="/notre-univers">Notre univers</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/pages/livraison">Livraison & retours</a></li>
+        <li><a href="/pages/mentions-legales">Mentions légales</a></li>
+        <li><a href="/pages/confidentialite">Confidentialité</a></li>
+        <li><a href="/pages/cgv">CGV</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="footer-copy">© {year} {BRAND.name}. Tous droits réservés.</p>
+    <div class="footer-pay" aria-label="Moyens de paiement acceptés">
+      <span>Visa</span><span>Mastercard</span><span>CB</span><span>PayPal</span><span>Apple&nbsp;Pay</span><span>Google&nbsp;Pay</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-espresso); color: rgba(255,255,255,.85); padding: 64px 0 28px; }
+  .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .footer-brand .logo-name { color: #fff; font-family: var(--font-display); font-size: 30px; font-weight: 500; }
+  .footer-desc { font-size: 14px; line-height: 1.7; margin: 14px 0 22px; max-width: 40ch; color: rgba(255,255,255,.7); }
+
+  .footer-news-label { display: block; font-size: 13px; margin-bottom: 10px; color: rgba(255,255,255,.85); }
+  .footer-news-row { display: flex; gap: 8px; max-width: 420px; }
+  .footer-news-row .field { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.25); color: #fff; }
+  .footer-news-row .field::placeholder { color: rgba(255,255,255,.5); }
+  .footer-news-ok { font-size: 13px; color: var(--color-gold); margin: 10px 0 0; }
+
+  .footer-social { display: flex; gap: 12px; margin-top: 22px; }
+  .footer-social a { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: background .2s, color .2s; }
+  .footer-social a:hover { background: var(--color-gold); color: var(--color-espresso); border-color: var(--color-gold); }
+
+  .footer-col-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #fff; margin: 0 0 16px; }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .footer-col li a { font-size: 14px; color: rgba(255,255,255,.7); }
+  .footer-col li a:hover { color: var(--color-gold); }
+
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; gap: 16px; flex-wrap: wrap; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,.55); margin: 0; }
+  .footer-pay { display: flex; gap: 8px; flex-wrap: wrap; }
+  .footer-pay span { font-size: 10px; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.2); border-radius: 3px; padding: 4px 7px; }
+
+  @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } .footer-bottom { flex-direction: column; align-items: flex-start; } }
+</style>

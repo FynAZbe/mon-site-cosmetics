@@ -1,0 +1,22 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { BRAND } from '../../config/brand';
+---
+<LegalPage title="Mentions légales" description="Mentions légales du site." updated="1er juillet 2026">
+  <p><em>⚠️ Modèle à compléter avec vos informations réelles (raison sociale, SIRET, hébergeur…) avant mise en ligne.</em></p>
+
+  <h2>Éditeur du site</h2>
+  <p>Le site <strong>{BRAND.name}</strong> est édité par [Raison sociale], [forme juridique] au capital de [montant]€.<br />
+  Siège social : [adresse].<br />
+  SIRET : [numéro] — RCS [ville].<br />
+  E-mail : <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a></p>
+
+  <h2>Directeur de la publication</h2>
+  <p>[Nom du directeur de la publication].</p>
+
+  <h2>Hébergement</h2>
+  <p>Ce site est hébergé par [nom de l'hébergeur], [adresse de l'hébergeur].</p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>L'ensemble des contenus (textes, visuels, logo, charte graphique) présents sur ce site sont la propriété exclusive de {BRAND.name}, sauf mention contraire, et ne peuvent être reproduits sans autorisation.</p>
+</LegalPage>

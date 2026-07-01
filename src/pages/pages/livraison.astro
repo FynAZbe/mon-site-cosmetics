@@ -1,0 +1,21 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { BRAND } from '../../config/brand';
+---
+<LegalPage title="Livraison & retours" description="Modalités de livraison et de retour." updated="1er juillet 2026">
+  <h2>Expédition</h2>
+  <p>Toutes les commandes sont préparées et expédiées sous <strong>24h ouvrées</strong> (hors périodes de forte affluence). Un e-mail de suivi vous est envoyé dès l'expédition.</p>
+
+  <h2>Tarifs & délais</h2>
+  <ul>
+    <li><strong>Point relais</strong> — 4,99€ · 2 à 4 jours ouvrés</li>
+    <li><strong>À domicile</strong> — 6,90€ · 2 à 3 jours ouvrés</li>
+    <li><strong>Livraison offerte</strong> dès {BRAND.freeShippingThreshold}€ d'achat</li>
+  </ul>
+  <p>Livraisons en {BRAND.proof.countries}.</p>
+
+  <h2>Retours & remboursements</h2>
+  <p>Vous disposez de <strong>30 jours</strong> pour retourner un article non ouvert. Contactez-nous à <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> pour obtenir une étiquette de retour. Le remboursement est effectué sous 14 jours après réception.</p>
+
+  <p><em>Ce texte est un modèle : adaptez-le à vos conditions réelles avant mise en ligne.</em></p>
+</LegalPage>
